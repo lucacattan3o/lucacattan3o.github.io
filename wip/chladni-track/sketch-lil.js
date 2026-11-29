@@ -47,6 +47,11 @@ obj.fullScreen = function(){
   fullscreen(!fs);
 }
 
+obj.restartCamera = function(){
+  console.debug('test');
+  ml5RestartCamera();
+}
+
 function setupLil(){
   gui = new GUI();
   // gui.close();
@@ -55,7 +60,7 @@ function setupLil(){
   grid.add(obj, 'items').min(500).max(20000).step(1).name('Items');
 
   const guiScreen = gui.addFolder('Screen');
-  guiScreen.add(obj, 'fitScreen').name('Fit Screen');
+  guiScreen.add(obj, 'fitScreen').name('Fit Canvas');
 
   const guiVib = gui.addFolder('Vibration');
   guiM = guiVib.add(obj, 'freqM').min(1).max(scaleLow.length).step(1).name('M Frequency').disable();
@@ -69,6 +74,7 @@ function setupLil(){
   guiAudio.add(obj, 'playSynth').name('Play Synth');
 
   gui.add(obj, 'fullScreen').name('Full Screen');
+  gui.add(obj, 'restartCamera').name('Restart Camera');
 
   gui.add(obj, 'savePreset' ).name('Save Preset');
   gui.add(obj, 'clearStorage').name('Clear Preset');

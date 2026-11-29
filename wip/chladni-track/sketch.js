@@ -1,6 +1,6 @@
 let fps = 60;
-let w = window.innerWidth;
 let h = window.innerHeight; 
+let w = h * 4/5;
 let canvas; 
 
 let obj = {
@@ -47,7 +47,7 @@ function preload(){
 }
 
 function setup() {
-  canvas = createCanvas(w, h);
+  canvas = createCanvas(w,  h);
   frameRate(fps);
   ml5Capture();
   setupLil();
@@ -87,9 +87,13 @@ function setNotes(){
 function draw() {
   drawChladni();
   push();
-    translate(100, h - 200);
-    scale(0.25, 0.25);
-    ml5TranslateToCenter();
+    // translate(w * 0.5, h * 0.5);
+    
+    // 
+    // translate(0, -ml5CamHeight);
+    translate(w * 0.5, h);
+    scale(0.2, 0.2);
+    translate(- (ml5CamWidth * 0.5), - (ml5CamHeight * 1.1));
     ml5DrawCam();
     // drawMusicUi();
 
@@ -98,6 +102,8 @@ function draw() {
       ml5DrawHands();
       // ml5DrawKeypoints();
     pop();
+
+    // filter(GRAY);
   pop();
 }
 
@@ -155,9 +161,8 @@ function drawMusicUi(){
 }
 
 window.onresize = function() {
-  w = window.innerWidth;
   h = window.innerHeight;  
-  resizeCanvas(w, h);
-  ml5Stop();
-  ml5Capture();
+  w = h * 4/5;
+  resizeCanvas(w,  h);
+  ml5RestartCamera();
 }

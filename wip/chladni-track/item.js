@@ -39,7 +39,10 @@ class Item{
         this.realPos.x -= (max - w) * 0.5;
       }
     } else {
+
+      // not fit
       let min = Math.min(w, h);
+      min = min - w * 0.1;
       this.realPos.x = this.pos.x * min;
       this.realPos.y = this.pos.y * min;
       if (h == min){
@@ -47,6 +50,11 @@ class Item{
       } else {
         this.realPos.y += (h - min) * 0.5;
       }
+
+      // Porto un po' più in su
+      this.realPos.y -= h * 0.1; 
+      this.realPos.x += w * 0.05;
+
     }
     
   }

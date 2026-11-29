@@ -96,5 +96,13 @@ function ml5DrawKeypoints(){
 }
 
 function ml5CamMask(){
+  if (!ml5VideoReady){
+    return;
+  }
   rect(0, 0, ml5CamWidth, ml5CamHeight);
+}
+
+function ml5RestartCamera(){
+  ml5Stop();
+  ml5Capture();
 }
