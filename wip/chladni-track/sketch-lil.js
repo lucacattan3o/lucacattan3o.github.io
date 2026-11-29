@@ -48,7 +48,6 @@ obj.fullScreen = function(){
 }
 
 obj.restartCamera = function(){
-  console.debug('test');
   ml5RestartCamera();
 }
 

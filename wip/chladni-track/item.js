@@ -7,8 +7,14 @@ class Item{
   }
 
   update() {
-    let force1 = (sin(PI * obj.freqM * this.pos.x) * sin(PI * obj.freqN * this.pos.y));
-    let force2 = (sin(PI * obj.freqN * this.pos.x) * sin(PI * obj.freqM * this.pos.y));
+    let force1 = (
+      sin(PI * obj.freqM * this.pos.x) *
+      sin(PI * obj.freqN * this.pos.y)
+    );
+    let force2 = (
+      sin(PI * obj.freqN * this.pos.x) * 
+      sin(PI * obj.freqM * this.pos.y)
+    );
     let force = force1 + force2;
     this.stochasticAmplitude = obj.vibration * abs(force);
 
