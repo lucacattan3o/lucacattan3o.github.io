@@ -108,7 +108,7 @@ function draw() {
 }
 
 function drawChladni(){
-  background(30, 10);
+  background(30, 5);
 
   // tracking interactions
   let ly = 0;
@@ -119,11 +119,11 @@ function drawChladni(){
   let rHand = ml5GetHand('Right');
   if (lHand){
     ly = 1 - lHand.vals.y;
-    lAmp = map(lHand.vals.amp, 0, 1, 0.1, 1, true);
+    lAmp = map(lHand.vals.amp, 0.2, 1, 0.1, 0.7, true);
   }
   if (rHand){
     ry = 1 - rHand.vals.y;
-    rAmp = map(rHand.vals.amp, 0, 1, 0.1, 1, true);
+    rAmp = map(rHand.vals.amp, 0.2, 1, 0.1, 0.4, true);
   }
 
   fM = floor(map(ly, 0.2, 0.8, 1, notesFqsLow.length, true));
@@ -135,7 +135,7 @@ function drawChladni(){
   oscM.freq(notesFqsLow[fM - 1]);
   oscN.freq(notesFqsHig[fN - 1]);
   oscM.amp(lAmp);
-  oscM.amp(rAmp);
+  oscN.amp(rAmp);
 
   items.forEach(item => {
     item.update();
