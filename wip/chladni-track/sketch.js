@@ -4,11 +4,11 @@ let w = h * 4/5;
 let canvas; 
 
 let obj = {
-  items: 500,
+  items: 1000,
   freqM: 4,
   freqN: 5,
-  vibration: 0.06,
-  itemSize: 0.4,
+  vibration: 0.1,
+  itemSize: 1,
   playSynth: false,
   fitScreen: false,
 };
@@ -59,8 +59,8 @@ function setup() {
 
   oscM = new p5.Oscillator('sine'); // set frequency and type
   oscN = new p5.Oscillator('sine'); // set frequency and type
-  oscM.amp(0.5);
-  oscN.amp(0.5);
+  oscM.amp(0.4);
+  oscN.amp(0.4);
 
   background(30);
 }
